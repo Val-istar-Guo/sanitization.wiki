@@ -30,7 +30,7 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 * `sa.string.min(5)：`value`是字符串并且长度大于等于5，如果不符合预期则返回`''`。
 * `sa.array.min(5)：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[]`。
 * `sa.array.min(5).default([1, 2, 3])：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[1, 2, 3]`。
-* `sa.min(5)`：省略类型则默认为`number`类型，即为`sa.number.min(5)`的语法糖。
+* `sa.min(5)`：省略类型则默认为`array`类型，即为`sa.array.min(5)`的语法糖。
 
 
 ## sa.max(maxNumber)
@@ -74,12 +74,23 @@ TODO
 ###### 注意：虽然`sa.object.key(object).require`能够起到相同的效果，但是由于`.key(object)`的参数往往需要换行，这样写不易于阅读和理解。
 
 
-## sa.filter(sanitizeFunc)
+## sa.filter(param)
 
 `sa.array.filter`的语法糖。
-when `value` isn't an array, it will be set as an `[]`.
-Unless you manually invoke `sa.array.require.filter()`, and this will be throw an error.
-Or you can invoke `sa.array.default(defaultArray).filter()` to set the default value you want.
+如果`value`不是数组，则会被默认设置为`[]`。
+当然你同样可以使用`sa.array.default([1, 2, 3]).filter()`将默认值设置为`[1, 2, 3]`。
+或是通过`sa.array.require.filter()`抛出一个错误。
+
+
+
+参数`param`可以为一个消毒函数、或者是一个Object，为了方便理解，我们来举个例子：
+
+* sa.filter(sa.number)
+  数组的每一项都是数字，如果不是，`sa.number`会将其设置为NaN。
+* sa.filter(sa.number.require)
+  
+* sa.filter({ a: sa.number.require })：等价于`sa.filter(sa.keys({ a: sa.number.require }))`  
+  数组的每一项都是一个Object，且Object.a必须是number类型。如果Object不符合要求，则过滤掉。
 
 ## sa.filter(object)
 
