@@ -23,11 +23,19 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 
 ## sa.min(minNumber)
 
-Syn sugar for `sa.number.min`
+这是一个非常灵活的API，再不同的组合中有不同的含义，我来举几个例子：
+
+* `sa.number.min(5)`：`value`是数子并且大于等于5，如果不符合预期则返回NaN。
+* `sa.number.min(5).require`：`value`是数子并且大于等于5，如果不符合预期则报错。
+* `sa.string.min(5)：`value`是字符串并且长度大于等于5，如果不符合预期则返回`''`。
+* `sa.array.min(5)：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[]`。
+* `sa.array.min(5).default([1, 2, 3])：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[1, 2, 3]`。
+* `sa.min(5)`：省略类型则默认为`number`类型，即为`sa.number.min(5)`的语法糖。
 
 ## sa.max(maxNumber)
 
-Syn sugar for `sa.number.max`
+同上，设置最大值不能超过maxNumber。
+
 
 ## sa.require()
 
