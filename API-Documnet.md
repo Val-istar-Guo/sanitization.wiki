@@ -32,32 +32,51 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 * `sa.array.min(5).default([1, 2, 3])：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[1, 2, 3]`。
 * `sa.min(5)`：省略类型则默认为`number`类型，即为`sa.number.min(5)`的语法糖。
 
+
 ## sa.max(maxNumber)
 
 同上，设置最大值不能超过maxNumber。
 
 
-## sa.require()
+## sa.expect(func)
 
-## sa.regex(RegExp)
+TODO
 
-if `RegExp.test(value)` is return false, it will return null by default.
-Unless you manually invoke `.defaulted()`.
-if you want throw an error, manually invoke `.required()`
+
+## sa.regexp(RegExp)
+
+使用`RegExp.test(value)`来验证`value`，如果验证失败，则默认返回null。
+你可以通过`sa.regexp(yourRegExp).default(defaultValueYouWant)`来自定义默认值。
+
 
 ## sa.enum(array)
 
-The `value` should be one of `array`.
-if not, it will return the first item in `array`.
+`value`必须为`array`中的某一个枚举值。
+如果`array`中不存在，则默认返回`array[0]`
+
+
+## sa.number
+
+## sa.string
+
+## sa.array
+
+## sa.object
+
 
 ## sa.keys(object)
 
-Syn suger for `sa.object.keys(object)`.
-when `value` isn't an object, it will be set as an `{}`.
+`sa.object.keys(object)`的语法糖。
+如果`value`不是一个`Object`，由于`sa.object`会将其默认转化为`{}`，所以`.key(object)`的输入值实际为空对象。
+当然你也可以通过`sa.object.default({ a: 1 }).key(object)`将默认值设置为`{ a: 1}`。
+或者是通过`sa.object.require.key(object)`，在`value`不是`Object`类型的时候报错。
+
+###### 注意：虽然`sa.object.key(object).require`能够起到相同的效果，但是由于`.key(object)`的参数往往需要换行，这样写不易于阅读和理解。
+
 
 ## sa.filter(sanitizeFunc)
 
-Syn suger for `sa.array.filter`.
+`sa.array.filter`的语法糖。
 when `value` isn't an array, it will be set as an `[]`.
 Unless you manually invoke `sa.array.require.filter()`, and this will be throw an error.
 Or you can invoke `sa.array.default(defaultArray).filter()` to set the default value you want.
