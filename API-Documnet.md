@@ -108,7 +108,7 @@ TODO
 * 如果`value = []`，则`sa.number`输出为`NaN`，`sa.number.stringify`输出为`''`；
 * 如果`value = 123`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
 
-当你的需要用数据填充表单的时候，这个API将会非常游泳。
+当你的需要用数据填充表单的时候，这个API将会非常有用。
 
 
 
