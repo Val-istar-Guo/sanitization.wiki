@@ -102,10 +102,13 @@ TODO
 ## sa.stringify
 
 将数据内容转化为字符串。
-举个例子：`sa.number.stringify` 会将内容转化为NaN或者数字。stringify可以将NaN转化为`''`，数字转化为对应字符串。
-如果`value = '123'`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
-如果`value = []`，则`sa.number`输出为`NaN`，`sa.number.stringify`输出为`''`；
-如果`value = 123`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
+举个例子：`sa.number.stringify` 会将内容转化为NaN或者数字。`.stringify`可以将NaN转化为`''`，数字转化为对应字符串。
+
+* 如果`value = '123'`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
+* 如果`value = []`，则`sa.number`输出为`NaN`，`sa.number.stringify`输出为`''`；
+* 如果`value = 123`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
+
+当你的需要用数据填充表单的时候，这个API将会非常游泳。
 
 
 
