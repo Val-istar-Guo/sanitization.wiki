@@ -15,9 +15,9 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 如果手动调用了`.required`，则会抛出一个错误表示这个值不合法、不可以使用、不可以用于渲染。
 
 例如：如果我们的待消毒的值`value = null`，使用`sa.number`则会返回`NaN`，
-而使用`sa.number.require`则会抛出一个错误。
+而使用`sa.number.required`则会抛出一个错误。
 
-抛错是个很有用的功能，对于验证一个数字数组，可以通过`sa.filter(sa.number.require)`将数组中非数字过滤掉。
+抛错是个很有用的功能，对于验证一个数字数组，可以通过`sa.filter(sa.number.required)`将数组中非数字过滤掉。
 `sa.filter`将在后面介绍。
 
 
@@ -26,10 +26,10 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 这是一个非常灵活的API，再不同的组合中有不同的含义，我来举几个例子：
 
 * `sa.number.min(5)`：`value`是数子并且大于等于5，如果不符合预期则返回NaN。
-* `sa.number.min(5).require`：`value`是数子并且大于等于5，如果不符合预期则报错。
+* `sa.number.min(5).required`：`value`是数子并且大于等于5，如果不符合预期则报错。
 * `sa.string.min(5)：`value`是字符串并且长度大于等于5，如果不符合预期则返回`''`。
 * `sa.array.min(5)：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[]`。
-* `sa.array.min(5).default([1, 2, 3])：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[1, 2, 3]`。
+* `sa.array.min(5).defaulted([1, 2, 3])：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[1, 2, 3]`。
 * `sa.min(5)`：省略类型则默认为`array`类型，即为`sa.array.min(5)`的语法糖。
 
 
@@ -46,7 +46,7 @@ TODO
 ## sa.regexp(RegExp)
 
 使用`RegExp.test(value)`来验证`value`，如果验证失败，则默认返回null。
-你可以通过`sa.regexp(yourRegExp).default(defaultValueYouWant)`来自定义默认值。
+你可以通过`sa.regexp(yourRegExp).defaulted(defaultValueYouWant)`来自定义默认值。
 
 
 ## sa.enum(array)
@@ -68,27 +68,27 @@ TODO
 
 `sa.object.keys(object)`的语法糖。
 如果`value`不是一个`Object`，由于`sa.object`会将其默认转化为`{}`，所以`.key(object)`的输入值实际为空对象。
-当然你也可以通过`sa.object.default({ a: 1 }).key(object)`将默认值设置为`{ a: 1}`。
-或者是通过`sa.object.require.key(object)`，在`value`不是`Object`类型的时候报错。
+当然你也可以通过`sa.object.defaulted({ a: 1 }).key(object)`将默认值设置为`{ a: 1}`。
+或者是通过`sa.object.required.key(object)`，在`value`不是`Object`类型的时候报错。
 
-###### 注意：虽然`sa.object.key(object).require`能够起到相同的效果，但是由于`.key(object)`的参数往往需要换行，这样写不易于阅读和理解。
+###### 注意：虽然`sa.object.key(object).required`能够起到相同的效果，但是由于`.key(object)`的参数往往需要换行，这样写不易于阅读和理解。
 
 
 ## sa.filter(param)
 
 `sa.array.filter`的语法糖。
 如果`value`不是数组，则会被默认设置为`[]`。
-当然你同样可以使用`sa.array.default([1, 2, 3]).filter()`将默认值设置为`[1, 2, 3]`。
-或是通过`sa.array.require.filter()`抛出一个错误。
+当然你同样可以使用`sa.array.defaulted([1, 2, 3]).filter()`将默认值设置为`[1, 2, 3]`。
+或是通过`sa.array.required.filter()`抛出一个错误。
 
 
 参数`param`可以为一个消毒函数、或者是一个Object，为了方便理解，我们来举个例子：
 
 * sa.filter(sa.number)
   数组的每一项都是数字，如果不是，`sa.number`会将其设置为NaN。
-* sa.filter(sa.number.require)
+* sa.filter(sa.number.required)
   
-* sa.filter({ a: sa.number.require })：等价于`sa.filter(sa.keys({ a: sa.number.require }))`  
+* sa.filter({ a: sa.number.required })：等价于`sa.filter(sa.keys({ a: sa.number.required }))`  
   数组的每一项都是一个Object，且Object.a必须是number类型。如果Object不符合要求，则过滤掉。
 
 我们可以看出`sa.filter`的特点就是，数组中的某一项如果上报错误，则会被过滤掉。
