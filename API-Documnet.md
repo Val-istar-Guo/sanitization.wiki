@@ -82,7 +82,6 @@ TODO
 或是通过`sa.array.require.filter()`抛出一个错误。
 
 
-
 参数`param`可以为一个消毒函数、或者是一个Object，为了方便理解，我们来举个例子：
 
 * sa.filter(sa.number)
@@ -92,68 +91,21 @@ TODO
 * sa.filter({ a: sa.number.require })：等价于`sa.filter(sa.keys({ a: sa.number.require }))`  
   数组的每一项都是一个Object，且Object.a必须是number类型。如果Object不符合要求，则过滤掉。
 
-## sa.filter(object)
-
-Syn suger for `sa.filter(sa.keys(object))`.
+我们可以看出`sa.filter`的特点就是，数组中的某一项如果上报错误，则会被过滤掉。
+这样可以避免非法数据的进一步处理，最终导致界面展示错误的数据引起误操作。
 
 ## sa.each(sanitizeFunc)
 
-Syn suger for `sa.array.each()`
-when `value` isn't an array, it will be set as an `[]`.
-Unless you manually invoke `sa.array.require.filter()`, and this will be throw an error.
-Or you can invoke `sa.array.default(defaultArray).filter()` to set the default value you want.
+这个API与`sa.filter`非常相似，不同之处在于，如果数组某一项上报错误，则会导致整个数组消毒失败并上报错误。
+与`sa.filter`配合使用可以处理一些特殊场景。
 
-## sa.number
+## sa.stringify
 
-The `value` should be number,
-if not, it will return NaN by default.
-
-### .min
-
-### .max
-
-### .default
-
-### .require
-
-
-## sa.string
-
-### .min
-
-### .max
-
-### .default
-
-### .require
-
-
-## sa.array
-
-### .min
-
-### .max
-
-### .default
-
-### .require
-
-
-## sa.bool
-
-### sa.default
-
-### sa.require
-
-
-## sa.object
-
-### .keys
-
-
-
-
-
+将数据内容转化为字符串。
+举个例子：`sa.number.stringify` 会将内容转化为NaN或者数字。stringify可以将NaN转化为`''`，数字转化为对应字符串。
+如果`value = '123'`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
+如果`value = []`，则`sa.number`输出为`NaN`，`sa.number.stringify`输出为`''`；
+如果`value = 123`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
 
 
 
