@@ -72,6 +72,18 @@ TODO
 `value`为Object且不是数组。不满足条件默认返回`{}`。
 
 
+## sa.stringify
+
+将数据内容转化为字符串。
+举个例子：`sa.number.stringify` 会将内容转化为NaN或者数字。`.stringify`可以将NaN转化为`''`，数字转化为对应字符串。
+
+* 如果`value = '123'`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
+* 如果`value = []`，则`sa.number`输出为`NaN`，`sa.number.stringify`输出为`''`；
+* 如果`value = 123`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
+
+当你的需要用数据填充表单的时候，这个API将会非常有用。
+
+
 ## sa.keys(object)
 
 `sa.object.keys(object)`的语法糖。
@@ -102,21 +114,12 @@ TODO
 我们可以看出`sa.filter`的特点就是，数组中的某一项如果上报错误，则会被过滤掉。
 这样可以避免非法数据的进一步处理，最终导致界面展示错误的数据引起误操作。
 
+
 ## sa.each(sanitizeFunc)
 
 这个API与`sa.filter`非常相似，不同之处在于，如果数组某一项上报错误，则会导致整个数组消毒失败并上报错误。
 与`sa.filter`配合使用可以处理一些特殊场景。
 
-## sa.stringify
-
-将数据内容转化为字符串。
-举个例子：`sa.number.stringify` 会将内容转化为NaN或者数字。`.stringify`可以将NaN转化为`''`，数字转化为对应字符串。
-
-* 如果`value = '123'`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
-* 如果`value = []`，则`sa.number`输出为`NaN`，`sa.number.stringify`输出为`''`；
-* 如果`value = 123`，则`sa.number`输出为`123`，`sa.number.stringify`输出为`'123'`；
-
-当你的需要用数据填充表单的时候，这个API将会非常有用。
 
 
 
