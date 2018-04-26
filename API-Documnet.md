@@ -57,11 +57,19 @@ TODO
 
 ## sa.number
 
+`value`为数字类型。如果不是数字类型，默认返回NaN。
+
 ## sa.string
+
+`value`为字符串类型。如果不是字符串类型，默认返回`''`。
 
 ## sa.array
 
+`value`为数组类型。如果不是数组类型，默认返回`[]`。
+
 ## sa.object
+
+`value`为Object且不是数组。不满足条件默认返回`{}`。
 
 
 ## sa.keys(object)
