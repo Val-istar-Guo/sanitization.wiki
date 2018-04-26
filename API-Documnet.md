@@ -120,6 +120,10 @@ TODO
 这个API与`sa.filter`非常相似，不同之处在于，如果数组某一项上报错误，则会导致整个数组消毒失败并上报错误。
 与`sa.filter`配合使用可以处理一些特殊场景。
 
+## sa.map(param)
+
+`param`可以是一个`Object`（映射）或者是一个`function`。
+
 
 
 
