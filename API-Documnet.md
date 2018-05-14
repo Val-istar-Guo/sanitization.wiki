@@ -145,12 +145,14 @@ sanitization 的链式调用中部分api会进行属性预测，用于简化我�
  ---------- | ---------------------
  sa.number  | `{ type: 'number' }`
  sa.string  | `{ type: 'string' }`
+ sa.regexp  | `{ type: 'string' }`
  sa.object  | `{ type: 'object' }`
  sa.bool    | `{ type: 'boolean' }`
  sa.keys    | `{ type: 'boolean' }`
  sa.array   | `{ type: 'array' }`
  sa.filter  | `{ type: 'array' }`
  sa.each    | `{ type: 'array' }`
+
 
 
 
