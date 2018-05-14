@@ -2,6 +2,8 @@
 
 sanitization的api可以进行自由的组合，根据组合顺序的不同会产生不同的效果。不过需要注意，一些前后矛盾的组合会导致报错。
 
+
+
 ###### 在API的介绍中`value`代表待消毒的值。
 
 ## sa.defaulted(defaultValue)
@@ -23,14 +25,15 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 
 ## sa.min(minNumber)
 
-这是一个非常灵活的API，再不同的组合中有不同的含义，我来举几个例子：
+这是一个非常灵活的API。在预测类型不一样的情况下，有不同的含义，我来举几个例子：
 
 * `sa.number.min(5)`：`value`是数子并且大于等于5，如果不符合预期则返回NaN。
 * `sa.number.min(5).required`：`value`是数子并且大于等于5，如果不符合预期则报错。
 * `sa.string.min(5)：`value`是字符串并且长度大于等于5，如果不符合预期则返回`''`。
 * `sa.array.min(5)：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[]`。
 * `sa.array.min(5).defaulted([1, 2, 3])：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[1, 2, 3]`。
-* `sa.min(5)`：省略类型则默认为`array`类型，即为`sa.array.min(5)`的语法糖。
+* `sa.min(5).filter({ a: sa.string }): 由于调用了`filter`所以`value`类型预测为{ type: `array` }，`min`表示数组长度不能小于5。
+* `sa.min(5)`：省略类型则默认为`number`类型，即为`sa.number.min(5)`的语法糖。
 
 
 ## sa.max(maxNumber)
@@ -125,7 +128,29 @@ TODO
 `param`可以是一个`Object`（映射）或者是一个`function`。
 
 
+## 预测
 
+sanitization 的链式调用中部分api会进行属性预测，用于简化我们的书写。如果我们这样写`sa.array.min(1).filter({/* more code */})`，`sa.filter`已经隐含了`value`必须为数组的含义，我们可以不需要写`sa.array`，从而简化成`sa.min(1).filter({/* more code */})`。
+
+这里要注意，虽然`sa.min(1)`在`sa.filter({/* more code */})`之前调用，但是预测与执行顺序无关，并且影响整个链式调用的结果。在整个链式调用中，部分API的会产生预测的属性。然后在验证数值的时候，链式调用的每一个环节都会根据预测的属性调整自身函数行为。这其中最明显的就是`sa.min`和`sa.max`。
+
+以下展示带有预测属性的API，熟悉它们可以简化你的书写：
+
+
+ 预测属性 | 含义
+ --------| -----------------------------------------------------------------
+ type    | `value`的数值类型（'number'，'string'，'object'，'boolean'，'array'）
+
+ api        | 预测属性
+ ---------- | ---------------------
+ sa.number  | `{ type: 'number' }`
+ sa.string  | `{ type: 'string' }`
+ sa.object  | `{ type: 'object' }`
+ sa.bool    | `{ type: 'boolean' }`
+ sa.keys    | `{ type: 'boolean' }`
+ sa.array   | `{ type: 'array' }`
+ sa.filter  | `{ type: 'array' }`
+ sa.each    | `{ type: 'array' }`
 
 
 
