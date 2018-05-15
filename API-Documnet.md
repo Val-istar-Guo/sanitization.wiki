@@ -48,11 +48,15 @@ TODO
 
 ## sa.regexp(RegExp)
 
+TODO
+
 使用`RegExp.test(value)`来验证`value`，如果验证失败，则默认返回null。
 你可以通过`sa.regexp(yourRegExp).defaulted(defaultValueYouWant)`来自定义默认值。
 
 
 ## sa.enum(array)
+
+TODO
 
 `value`必须为`array`中的某一个枚举值。
 如果`array`中不存在，则默认返回`array[0]`
