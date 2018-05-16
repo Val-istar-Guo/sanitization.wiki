@@ -48,9 +48,7 @@ TODO
 
 ## sa.regexp(RegExp)
 
-TODO
-
-使用`RegExp.test(value)`来验证`value`，如果验证失败，则默认返回null。
+使用`RegExp.test(value)`来验证`value`，如果验证失败，则默认返回`value`值（因为无法自动生成一个符合正则的字符串）。
 你可以通过`sa.regexp(yourRegExp).defaulted(defaultValueYouWant)`来自定义默认值。
 
 
