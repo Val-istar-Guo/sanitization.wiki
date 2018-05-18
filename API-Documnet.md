@@ -8,19 +8,24 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 
 ## sa.defaulted(defaultValue)
 
-如何内容不符合预期，则返回`defaultValue`
+如何内容不符合预期，则返回`defaultValue`。
+
+###### `sa.defaulted(param)`会将预测属性`defaultValue`设置为`param`。其他api执行时会根据预测的`defaultValue`，在不符合预期时设置默认值。
 
 
 ## sa.required
 
-默认情况下，sanatization的任何api在输入值不符合预期的时候，都不会报错，而是返回一个默认值。
-如果手动调用了`.required`，则会抛出一个错误表示这个值不合法、不可以使用、不可以用于渲染。
+默认情况下，sanatization的任何api在输入值不符合预期的时候，都不会报错，而是返回一个默认值（根据预测的`defaultValue`，如果`defaultValue`不未设置则API会自动设置一个API内置默认值。
 
-例如：如果我们的待消毒的值`value = null`，使用`sa.number`则会返回`NaN`，
+如果手动调用了`.required`，则在数据不符合预期时抛出一个错误。表明这个数据不合法、不可以使用、不可以用于渲染。
+
+例如：`value = null`，使用`sa.number(value)`则会得到`NaN`，
 而使用`sa.number.required`则会抛出一个错误。
 
 抛错是个很有用的功能，对于验证一个数字数组，可以通过`sa.filter(sa.number.required)`将数组中非数字过滤掉。
 `sa.filter`将在后面介绍。
+
+###### `sa.required`本质是将`预测属性`required`设置为`true`，其他api在运行时会检测预测属性，如果`required === true`，则抛出错误而不是设定默认值。
 
 
 ## sa.min(minNumber)
@@ -139,21 +144,26 @@ sanitization 的链式调用中部分api会进行属性预测，用于简化我�
 以下展示带有预测属性的API，熟悉它们可以简化你的书写：
 
 
- 预测属性 | 含义
- --------| -----------------------------------------------------------------
- type    | `value`的数值类型（'number'，'string'，'object'，'boolean'，'array'）
+ 预测属性      | 类型     | 含义
+ -------------| ------- | -----------------------------------------------------------------
+ type         | String  | `value`的数值类型（'number'，'string'，'object'，'boolean'，'array'）
+ required     | Boolean | `value`是否必须复合预期。如果数值不符合预期，则认为是异常数据，抛出错误。此数据为异常数据
+ defaultValue | Any     | `value`如果数值不符合预期时的默认值
 
- api        | 预测属性
- ---------- | ---------------------
- sa.number  | `{ type: 'number' }`
- sa.string  | `{ type: 'string' }`
- sa.regexp  | `{ type: 'string' }`
- sa.object  | `{ type: 'object' }`
- sa.bool    | `{ type: 'boolean' }`
- sa.keys    | `{ type: 'boolean' }`
- sa.array   | `{ type: 'array' }`
- sa.filter  | `{ type: 'array' }`
- sa.each    | `{ type: 'array' }`
+
+ api                 | 预测属性
+ ------------------- | ---------------------
+ sa.number           | `{ type: 'number' }`
+ sa.string           | `{ type: 'string' }`
+ sa.regexp           | `{ type: 'string' }`
+ sa.object           | `{ type: 'object' }`
+ sa.bool             | `{ type: 'boolean' }`
+ sa.keys             | `{ type: 'boolean' }`
+ sa.array            | `{ type: 'array' }`
+ sa.filter           | `{ type: 'array' }`
+ sa.each             | `{ type: 'array' }`
+ sa.defaulted(param) | `{ defaultValue: param }`
+ sa.required         | `{ required: true }`
 
 
 
