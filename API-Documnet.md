@@ -57,12 +57,10 @@ TODO
 你可以通过`sa.regexp(yourRegExp).defaulted(defaultValueYouWant)`来自定义默认值。
 
 
-## sa.enum(array)
-
-TODO
+## sa.valid(array)
 
 `value`必须为`array`中的某一个枚举值。
-如果`array`中不存在，则默认返回`array[0]`
+如果`value`不在`array`中，则默认返回`array[0]`
 
 
 ## sa.number
@@ -135,7 +133,7 @@ TODO
 `param`可以是一个`Object`（映射）或者是一个`function`。
 
 
-## 预测
+## Pun
 
 sanitization 的链式调用中部分api会进行属性预测，用于简化我们的书写。如果我们这样写`sa.array.min(1).filter({/* more code */})`，`sa.filter`已经隐含了`value`必须为数组的含义，我们可以不需要写`sa.array`，从而简化成`sa.min(1).filter({/* more code */})`。
 
