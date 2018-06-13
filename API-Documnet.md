@@ -73,6 +73,14 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 `value`必须为`array`中的某一个枚举值。
 如果`value`不在`array`中，则默认返回`array[0]`
 
+## sa.oneOf(array)[TODO]
+
+sa.valid(array)的语法糖
+
+## sa.invalid(array)[TODO]
+
+设定非法值，`value`不可以是`array`中的数值。如果在`array`中则默认返回null。
+
 
 ## sa.stringify
 
@@ -129,9 +137,9 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 
 
 
-## sa.expect(func)
+## sa.expect(func)[TODO]
 
-TODO
+自定义消毒
 
 
 
