@@ -2,9 +2,25 @@
 
 sanitization的api可以进行自由的组合，根据组合顺序的不同会产生不同的效果。不过需要注意，一些前后矛盾的组合会导致报错。
 
-
-
 ###### 在API的介绍中`value`代表待消毒的值。
+
+## sa.number
+
+`value`为数字类型。如果不是数字类型，默认返回NaN。
+
+## sa.string
+
+`value`为字符串类型。如果不是字符串类型，默认返回`''`。
+
+## sa.array
+
+`value`为数组类型。如果不是数组类型，默认返回`[]`。
+
+## sa.object
+
+`value`为Object且不是数组。不满足条件默认返回`{}`。
+
+
 
 ## sa.defaulted(defaultValue)
 
@@ -30,25 +46,20 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 
 ## sa.min(minNumber)
 
-这是一个非常灵活的API。在预测类型不一样的情况下，有不同的含义，我来举几个例子：
+这是一个非常灵活的API。在数据类型不一样的情况下，有不同的含义，我来举几个例子：
 
 * `sa.number.min(5)`：`value`是数子并且大于等于5，如果不符合预期则返回NaN。
-* `sa.number.min(5).required`：`value`是数子并且大于等于5，如果不符合预期则报错。
+* `sa.number.min(5).required`：`value`是数子并且大于等于5，如果不符合预期则上报错误。
 * `sa.string.min(5)：`value`是字符串并且长度大于等于5，如果不符合预期则返回`''`。
-* `sa.array.min(5)：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[]`。
+* `sa.array.min(5)：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[null, null, null, null, null]`。
 * `sa.array.min(5).defaulted([1, 2, 3])：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[1, 2, 3]`。
-* `sa.min(5).filter({ a: sa.string }): 由于调用了`filter`所以`value`类型预测为{ type: `array` }，`min`表示数组长度不能小于5。
-* `sa.min(5)`：省略类型则默认为`number`类型，即为`sa.number.min(5)`的语法糖。
+* `sa.min(5).filter({ a: sa.string }): 调用`.filter`意味着数据类型为数组，此时`min`表示数组长度不能小于5。
+* `sa.min(5)`：无法判断类型时默认为`number`类型，即为`sa.number.min(5)`的语法糖。
 
 
 ## sa.max(maxNumber)
 
 同上，设置最大值不能超过maxNumber。
-
-
-## sa.expect(func)
-
-TODO
 
 
 ## sa.regexp(RegExp)
@@ -61,23 +72,6 @@ TODO
 
 `value`必须为`array`中的某一个枚举值。
 如果`value`不在`array`中，则默认返回`array[0]`
-
-
-## sa.number
-
-`value`为数字类型。如果不是数字类型，默认返回NaN。
-
-## sa.string
-
-`value`为字符串类型。如果不是字符串类型，默认返回`''`。
-
-## sa.array
-
-`value`为数组类型。如果不是数组类型，默认返回`[]`。
-
-## sa.object
-
-`value`为Object且不是数组。不满足条件默认返回`{}`。
 
 
 ## sa.stringify
@@ -128,40 +122,16 @@ TODO
 这个API与`sa.filter`非常相似，不同之处在于，如果数组某一项上报错误，则会导致整个数组消毒失败并上报错误。
 与`sa.filter`配合使用可以处理一些特殊场景。
 
+
 ## sa.map(param)
 
 `param`可以是一个`Object`（映射）或者是一个`function`。
 
 
-## Pun
 
-sanitization 的链式调用中部分api会进行属性预测，用于简化我们的书写。如果我们这样写`sa.array.min(1).filter({/* more code */})`，`sa.filter`已经隐含了`value`必须为数组的含义，我们可以不需要写`sa.array`，从而简化成`sa.min(1).filter({/* more code */})`。
+## sa.expect(func)
 
-这里要注意，虽然`sa.min(1)`在`sa.filter({/* more code */})`之前调用，但是预测与执行顺序无关，并且影响整个链式调用的结果。在整个链式调用中，部分API的会产生预测的属性。然后在验证数值的时候，链式调用的每一个环节都会根据预测的属性调整自身函数行为。这其中最明显的就是`sa.min`和`sa.max`。
-
-以下展示带有预测属性的API，熟悉它们可以简化你的书写：
-
-
- 预测属性      | 类型     | 含义
- -------------| ------- | -----------------------------------------------------------------
- type         | String  | `value`的数值类型（'number'，'string'，'object'，'boolean'，'array'）
- required     | Boolean | `value`是否必须复合预期。如果数值不符合预期，则认为是异常数据，抛出错误。此数据为异常数据
- defaultValue | Any     | `value`如果数值不符合预期时的默认值
-
-
- api                 | 预测属性
- ------------------- | ---------------------
- sa.number           | `{ type: 'number' }`
- sa.string           | `{ type: 'string' }`
- sa.regexp           | `{ type: 'string' }`
- sa.object           | `{ type: 'object' }`
- sa.bool             | `{ type: 'boolean' }`
- sa.keys             | `{ type: 'boolean' }`
- sa.array            | `{ type: 'array' }`
- sa.filter           | `{ type: 'array' }`
- sa.each             | `{ type: 'array' }`
- sa.defaulted(param) | `{ defaultValue: param }`
- sa.required         | `{ required: true }`
+TODO
 
 
 
