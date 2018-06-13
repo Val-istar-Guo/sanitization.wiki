@@ -11,3 +11,6 @@ sanitization作为一个新的描述性的消毒工具，最大的特点是他�
 在举个例子以方便大家理解：
 
 * `sa.array.min(1).filter({/* more code */})`，`sa.filter`已经隐含了`value`必须为数组的含义，我们可以不需要写`sa.array`，从而简化成`sa.min(1).filter({/* more code */})`。
+
+
+不要尝试使用两个具有冲突Pun属性的api，因为这往往意味着你代码写错了！
