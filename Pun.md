@@ -4,4 +4,10 @@ sanitization作为一个新的描述性的消毒工具，最大的特点是他�
 
 这便是我称之为“Pun”（双关语）的特性。当我们使用其他描述性工具去声明一个“大于5”的时候，我们往往写成这样子`Joi.number().min(1900)`（这里使用joi作为例子）。其实完全没这个必要，我们完全可以写成`sa.min(1900)`，因为单独的`min`本身就隐含来数字类型的含义。
 
-更多的API，例如：`filter`（array), `each`(array), `keys`(object)都有相似的效果，你往往不必先声明类型。`sanitization`会根据你的声明自动的帮你确定类型。当你熟悉sanitization的时候，他能很好的简化书写。
+许多API，例如：`filter`（array), `each`(array), `keys`(object)都有相似的效果，你往往不必先声明类型。`sanitization`会根据你的声明自动的帮你确定类型。当你熟悉sanitization的时候，他能很好的简化书写。
+
+这里我必须介绍一个有意思的API：`min`。当数据类型为number的时候。它代表了数字需要大于xx；但是当数据类型为array的时候，他又代表了数组长度必须要超过xx。这意味着其他API的的Pun属性会对其产生影响。如果你将`.min`与`.filter`一起使用，即使没有使用`.array`，`.min`的行为依旧是比较数据长度。并且与`.min`和`.filter`的声明顺序无关。
+
+在举个例子以方便大家理解：
+
+* `sa.array.min(1).filter({/* more code */})`，`sa.filter`已经隐含了`value`必须为数组的含义，我们可以不需要写`sa.array`，从而简化成`sa.min(1).filter({/* more code */})`。
