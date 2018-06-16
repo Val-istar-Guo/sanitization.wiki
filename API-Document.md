@@ -4,12 +4,29 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 
 ###### 在API的介绍中`value`代表待消毒的值。
 
- API        | default   |     description
- -----------|-----------|---------------------------------
- sa.number  | `NaN`     | `value`为数字类型。如果不是数字类型
- sa.string  | `''`      | `value`为字符串类型。如果不是字符串类型
- sa.array   | `[]`      | `value`为数组类型。如果不是数组类型
- sa.object  | `{}`      | `value`为Object且不是数组
+## 基础类型
+
+ API          | default    | description
+ -------------|------------|---------------------------------
+ sa.any       | -          | 任意类型
+ sa.number    | `NaN`      | `value`为数字类型
+ sa.string    | `''`       | `value`为字符串类型
+ sa.array     | `[]`       | `value`为数组类型
+ sa.object    | `{}`       | `value`为对象类型且不是数组
+ sa.func      | `() => {}` | `value`为函数类型
+
+## 校验类型
+
+ API                 | pun    | description
+ --------------------|--------|---------------------------------
+ sa.required         | -      |
+ sa.defaulted(any)   | -      |
+ sa.min(number)      | number | 
+ sa.max(number)      | number |
+ sa.keys(object)     | object |
+ sa.filter(param)    | array  |
+ sa.each(param)      | array  |
+ valid(param)        | -      |
 
 
 ## sa.defaulted(defaultValue)
