@@ -14,6 +14,8 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
  sa.array     | `[]`       | `value`为数组类型
  sa.object    | `{}`       | `value`为对象类型且不是数组
  sa.func      | `() => {}` | `value`为函数类型
+ valid(array) | `array[0]` | 设置白名单，`value`必须为array中的一个值
+ oneOf(array) | `array[0]` | sa.valid的语法糖
 
 ## 校验类型
 
@@ -26,7 +28,7 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
  sa.keys(object)     | object |
  sa.filter(param)    | array  |
  sa.each(param)      | array  |
- valid(param)        | -      |
+ 
 
 
 ## sa.defaulted(defaultValue)
