@@ -17,43 +17,25 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
  valid(array) | `array[0]` | 设置白名单，`value`必须为array中的一个值
  oneOf(array) | `array[0]` | sa.valid的语法糖
 
+
 ## 校验类型
 
- API                 | pun    | description
- --------------------|--------|---------------------------------
- sa.required         | -      |
- sa.defaulted(any)   | -      |
- sa.min(number)      | number | 
- sa.max(number)      | number |
- sa.keys(object)     | object |
- sa.filter(param)    | array  |
- sa.each(param)      | array  |
+ API                 | pun    | default           | description
+ --------------------|--------|-------------------|---------------------------------
+ sa.required         | -      | -                 | 属性必须存在，否则认为是非法数据
+ sa.defaulted(any)   | -      | any               | 属性不存在时的默认值
+ sa.min(number)      | number | number            | 当数据类型为`number`时，校验数字最小值为`number`；当数据类型为`array`时，校验数组长度最小值；当数据类型为`string`时，校验字符串长度最小值。如果pun中无法获取数据类型，则将数据类型设定为number（低优先级设定）
+ sa.max(number)      | number | number            | 通sa.min，校验最大值。
+ sa.keys(object)     | object | same as sa.object | 校验对象的字段，未枚举的字段将被移除。如果其中某个字段为非法数据，则整个对象认为是非法数据。
+ sa.filter(param)    | array  | same as sa.array  | 对数组的每一项进行校验，过滤掉其中的非法数据
+ sa.each(param)      | array  | same as sa.array  | 对数组的每一项进行校验，如果其中存在非法数据，则认为整个数组为非法数据。
+ sa.regexp(RegExp)   | string | same as sa.string | 数据必须为字符串且通过`RegExp.test(value)`校验数据
+ sa.expect(func)     | -      | `null`            |`func(value)`接收待校验的数据作为参数，返回`Boolean`。自定义校验
  
 
+## Example
 
-## sa.defaulted(defaultValue)
-
-如何内容不符合预期，则返回`defaultValue`。
-
-###### `sa.defaulted(param)`会将预测属性`defaultValue`设置为`param`。其他api执行时会根据预测的`defaultValue`，在不符合预期时设置默认值。
-
-
-## sa.required
-
-默认情况下，sanatization的任何api在输入值不符合预期的时候，都不会报错，而是返回一个默认值（根据预测的`defaultValue`，如果`defaultValue`不未设置则API会自动设置一个API内置默认值。
-
-如果手动调用了`.required`，则在数据不符合预期时抛出一个错误。表明这个数据不合法、不可以使用、不可以用于渲染。
-
-例如：`value = null`，使用`sa.number(value)`则会得到`NaN`，
-而使用`sa.number.required`则会抛出一个错误。
-
-抛错是个很有用的功能，对于验证一个数字数组，可以通过`sa.filter(sa.number.required)`将数组中非数字过滤掉。
-`sa.filter`将在后面介绍。
-
-###### `sa.required`本质是将`预测属性`required`设置为`true`，其他api在运行时会检测预测属性，如果`required === true`，则抛出错误而不是设定默认值。
-
-
-## sa.min(minNumber)
+### sa.min(minNumber)
 
 这是一个非常灵活的API。在数据类型不一样的情况下，有不同的含义，我来举几个例子：
 
@@ -64,11 +46,6 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
 * `sa.array.min(5).defaulted([1, 2, 3])：`value`是数组并且数组长度大于等于5，如果不符合预期返回`[1, 2, 3]`。
 * `sa.min(5).filter({ a: sa.string }): 调用`.filter`意味着数据类型为数组，此时`min`表示数组长度不能小于5。
 * `sa.min(5)`：无法判断类型时默认为`number`类型，即为`sa.number.min(5)`的语法糖。
-
-
-## sa.max(maxNumber)
-
-同上，设置最大值不能超过maxNumber。
 
 
 ## sa.regexp(RegExp)
