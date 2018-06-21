@@ -24,8 +24,8 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
  --------------------|--------|-------------------|---------------------------------
  sa.required         | -      | -                 | 属性必须存在，否则认为是非法数据
  sa.defaulted(any)   | -      | `any`             | 属性不存在时的默认值
- sa.min(number)      | number | `number`          | 当数据类型为`number`时，校验数字最小值为`number`；当数据类型为`array`时，校验数组长度最小值；当数据类型为`string`时，校验字符串长度最小值。如果pun中无法获取数据类型，则将数据类型设定为number（低优先级设定）
- sa.max(number)      | number | `number`          | 通sa.min，校验最大值。
+ sa.min(minNum)      | number | `minNum`          | 当数据类型为`number`时，校验数字最小值为`minNum`；当数据类型为`array`时，校验数组长度最小值；当数据类型为`string`时，校验字符串长度最小值。如果pun中无法获取数据类型，则将数据类型设定为`number`（低优先级设定）
+ sa.max(maxNum)      | number | `maxNum`          | 通sa.min，校验最大值。
  sa.keys(object)     | object | same as sa.object | 校验对象的字段，未枚举的字段将被移除。如果其中某个字段为非法数据，则整个对象认为是非法数据。
  sa.filter(param)    | array  | same as sa.array  | `value`为数组且对数组的每一项进行校验，过滤掉其中的非法数据
  sa.each(param)      | array  | same as sa.array  | `value`为数组且对数组的每一项进行校验，如果其中存在非法数据，则认为整个数组为非法数据。
