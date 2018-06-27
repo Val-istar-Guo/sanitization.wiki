@@ -90,6 +90,7 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
  sa.map(param)`      | -      | -                 | param`可以是一个`Object`（映射）或者是一个`function`。
  sa.warn             | -      | -                 | 出现非法数据时的额外处理函数，可用于报警和打日志。对消毒结果无影响
  sa.map              | object | same as sa.object | 校验object的每个key-value的value值
+ sa.diff(object)     | object | same as sa.object | 将对比`value`与参数`object`的每一个键值，并删除其中值相同的键。
 
 
 
