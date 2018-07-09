@@ -94,6 +94,7 @@ sanitization的api可以进行自由的组合，根据组合顺序的不同会�
  sa.integer          | number | -                 | 当数据类型为`string`时，校验`value`必须为字符串形式的整数（`/\d*/`）；当数据类型为`number`时，校验`value`必须为整数数字。当没有其他API在pun中指定数据类型时，此API将会将pun中的数据类型指定为`number`。
  sa.float            | number | -                 | 类似`sa.integer`，`value`为浮点数（`/\d*\.\d*/`)
  sa.decimal(num)     | number | -                 | 类似`sa.float`，指定`value`的小数位数（`.toFixed(num)`)
+ sa.valid(map)       | -      | `Object.entries(map)[0][1] | 支持传入map
 
 
 
